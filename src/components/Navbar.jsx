@@ -1,7 +1,8 @@
 import React from "react";
 import logo from "../assets/logo.jpg"; // Assuming you have a logo image in assets folder
-import { Link } from "react-router-dom"; // Import Link for navigation
+import { Link, useNavigate } from "react-router-dom"; // Import Link for navigation
 const Navbar = () => {
+  const navigate = useNavigate();
   return (
     <div className="navbar">
       <img src={logo} alt="" width="{130px}" />
@@ -19,7 +20,9 @@ const Navbar = () => {
           <li>Contact</li>
         </Link>
       </ul>
-      <button>Get Started</button>
+      <button onClick={() => navigate("/about", { replace: true })}>
+        Get Started
+      </button>
     </div>
   );
 };
